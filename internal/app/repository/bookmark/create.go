@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/viettrung2103/bookmark-lib/pkg/dbutils"
-	"github.com/viettrung2103/bookmark-management/internal/app/model"
+	"github.com/viettrung2103/bookmark-service/internal/app/model"
 	"gorm.io/gorm"
 )
 

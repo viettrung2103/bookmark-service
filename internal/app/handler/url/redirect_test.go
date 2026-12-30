@@ -9,9 +9,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
-	link "github.com/viettrung2103/bookmark-management/internal/app/service/url"
-	urlMock "github.com/viettrung2103/bookmark-management/internal/app/service/url/mocks"
-	"github.com/viettrung2103/bookmark-management/internal/config"
+	link "github.com/viettrung2103/bookmark-service/internal/app/service/url"
+	urlMock "github.com/viettrung2103/bookmark-service/internal/app/service/url/mocks"
+	"github.com/viettrung2103/bookmark-service/internal/config"
 )
 
 func TestShortenLinkHandler_RedirectUrl(t *testing.T) {

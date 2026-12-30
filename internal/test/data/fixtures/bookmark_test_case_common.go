@@ -2,13 +2,13 @@ package fixtures
 
 import (
 	//"github.com/google/uuid"
-	"github.com/viettrung2103/bookmark-management/internal/app/model"
+	"github.com/viettrung2103/bookmark-service/internal/app/model"
 	"gorm.io/gorm"
 )
 
 // UserCommonTestDB struct for user test data
 type BookmarkCommonTestDB struct {
-	UserCommonTestDB
+	base
 }
 
 // Migrate migrates the user table
@@ -19,19 +19,19 @@ func (b *BookmarkCommonTestDB) Migrate() error {
 	//if err != nil {
 	//	return err
 	//}
-	return b.db.AutoMigrate(&model.User{}, &model.Bookmark{})
+	// return b.db.AutoMigrate(&model.UserRef{}, &model.Bookmark{})
 
-	//return b.db.AutoMigrate(&model.Bookmark{})
+	return b.db.AutoMigrate(&model.Bookmark{})
 }
 
 // GenerateData generates test data for users and bookmark
 func (b *BookmarkCommonTestDB) GenerateData() error {
 	//db := b.db.Session(&gorm.Session{SkipHooks: true})
 
-	err := b.UserCommonTestDB.GenerateData()
-	if err != nil {
-		return err
-	}
+	// err := b.UserCommonTestDB.GenerateData()
+	// if err != nil {
+	// 	return err
+	// }
 
 	bookmarks := []*model.Bookmark{
 		{

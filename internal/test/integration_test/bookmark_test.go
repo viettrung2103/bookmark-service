@@ -12,10 +12,10 @@ import (
 	"github.com/viettrung2103/bookmark-lib/pkg/jwtutils"
 	jwtMocks "github.com/viettrung2103/bookmark-lib/pkg/jwtutils/mocks"
 	pkgRedis "github.com/viettrung2103/bookmark-lib/pkg/redis"
-	"github.com/viettrung2103/bookmark-management/internal/api"
-	"github.com/viettrung2103/bookmark-management/internal/app/model"
-	"github.com/viettrung2103/bookmark-management/internal/config"
-	"github.com/viettrung2103/bookmark-management/internal/test/data/fixtures"
+	"github.com/viettrung2103/bookmark-service/internal/api"
+	"github.com/viettrung2103/bookmark-service/internal/app/model"
+	"github.com/viettrung2103/bookmark-service/internal/config"
+	"github.com/viettrung2103/bookmark-service/internal/test/data/fixtures"
 	"gorm.io/gorm"
 )
 

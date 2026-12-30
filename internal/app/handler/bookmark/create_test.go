@@ -13,9 +13,10 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
+	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
-	"github.com/viettrung2103/bookmark-management/internal/app/model"
+	"github.com/viettrung2103/bookmark-service/internal/app/model"
 	bookmarkMock "github.com/viettrung2103/bookmark-service/internal/app/service/bookmark/mocks"
 )
 

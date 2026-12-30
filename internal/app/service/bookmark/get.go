@@ -3,7 +3,7 @@ package bookmark
 import (
 	"context"
 
-	"github.com/viettrung2103/bookmark-management/internal/app/model"
+	"github.com/viettrung2103/bookmark-service/internal/app/model"
 )
 
 // GetBookmarkResult struct

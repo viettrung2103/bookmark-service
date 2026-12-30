@@ -4,10 +4,9 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/viettrung2103/bookmark-lib/pkg/dbutils"
 	"github.com/viettrung2103/bookmark-lib/pkg/stringutils/mocks"
-	"github.com/viettrung2103/bookmark-management/internal/app/model"
-	"github.com/viettrung2103/bookmark-management/internal/test/data/fixtures"
+	"github.com/viettrung2103/bookmark-service/internal/app/model"
+	"github.com/viettrung2103/bookmark-service/internal/test/data/fixtures"
 	"gorm.io/gorm"
 )
 
@@ -55,25 +54,7 @@ func TestBookmarkRepository_CreateBookmark(t *testing.T) {
 			},
 			//expectedError: nil,
 		},
-		{
-			name: "No user",
-			setupDB: func(t *testing.T) *gorm.DB {
-				return fixtures.NewFixture(t, &fixtures.BookmarkPlusTestDB{})
-			},
-			setupMock: func(keygenMock *mocks.KeyGenerator) {
-				// Do nothing. The DB insert will fail first,
-				// so GenerateBase62Code will never be called.
-			},
-			inputBookmark: &model.Bookmark{
-				Base:        fixtures.GetTestBase("133b3b42-70b9-456c-82e7-bf1b570e6c60"),
-				UserID:      fixtures.GetUUID(nonExistingTestUserId),
-				URL:         "https://example/newbookmark",
-				Description: "New bookmark for test user 1",
-			},
-
-			//expectedOutput: &model.Bookmark{},
-			expectedError: dbutils.ErrForeignKey,
-		},
+		
 	}
 
 	for _, tc := range testCases {

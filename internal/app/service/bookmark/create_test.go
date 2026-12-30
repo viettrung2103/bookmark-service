@@ -8,9 +8,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	keygenMocks "github.com/viettrung2103/bookmark-lib/pkg/stringutils/mocks"
-	"github.com/viettrung2103/bookmark-management/internal/app/model"
-	repoMocks "github.com/viettrung2103/bookmark-management/internal/app/repository/bookmark/mocks"
-	"github.com/viettrung2103/bookmark-management/internal/test/data/fixtures"
+	"github.com/viettrung2103/bookmark-service/internal/app/model"
+	repoMocks "github.com/viettrung2103/bookmark-service/internal/app/repository/bookmark/mocks"
+	"github.com/viettrung2103/bookmark-service/internal/test/data/fixtures"
 )
 
 const (

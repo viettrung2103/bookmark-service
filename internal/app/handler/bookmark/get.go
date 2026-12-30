@@ -8,8 +8,8 @@ import (
 	"github.com/rs/zerolog/log"
 	"github.com/viettrung2103/bookmark-lib/pkg/requestutils"
 	"github.com/viettrung2103/bookmark-lib/pkg/response"
-	"github.com/viettrung2103/bookmark-management/internal/app/handler/dto"
-	"github.com/viettrung2103/bookmark-management/internal/app/model"
+	"github.com/viettrung2103/bookmark-service/internal/app/handler/dto"
+	"github.com/viettrung2103/bookmark-service/internal/app/model"
 )
 
 type getBookmarkInput struct {

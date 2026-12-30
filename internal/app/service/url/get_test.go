@@ -7,9 +7,9 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	keygenMocks "github.com/viettrung2103/bookmark-lib/pkg/stringutils/mocks"
-	bookmarkMockRepo "github.com/viettrung2103/bookmark-management/internal/app/repository/bookmark/mocks"
+	bookmarkMockRepo "github.com/viettrung2103/bookmark-service/internal/app/repository/bookmark/mocks"
 
-	URLMockRepo "github.com/viettrung2103/bookmark-management/internal/app/repository/url/mocks"
+	URLMockRepo "github.com/viettrung2103/bookmark-service/internal/app/repository/url/mocks"
 )
 
 var redisTestErr = errors.New("test error")

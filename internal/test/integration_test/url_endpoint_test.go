@@ -11,9 +11,9 @@ import (
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/assert"
 	pkgRedis "github.com/viettrung2103/bookmark-lib/pkg/redis"
-	"github.com/viettrung2103/bookmark-management/internal/api"
-	"github.com/viettrung2103/bookmark-management/internal/config"
-	"github.com/viettrung2103/bookmark-management/internal/test/data/fixtures"
+	"github.com/viettrung2103/bookmark-service/internal/api"
+	"github.com/viettrung2103/bookmark-service/internal/config"
+	"github.com/viettrung2103/bookmark-service/internal/test/data/fixtures"
 	"gorm.io/gorm"
 )
 
@@ -51,7 +51,7 @@ func TestShortenUrlEndpoint(t *testing.T) {
 				return respRecorder
 			},
 			setupDB: func() *gorm.DB {
-				return fixtures.NewFixture(t, &fixtures.UserCommonTestDB{})
+				return fixtures.NewFixture(t, &fixtures.BookmarkCommonTestDB{})
 			},
 
 			expectedStatusCode:   http.StatusOK,
@@ -66,7 +66,7 @@ func TestShortenUrlEndpoint(t *testing.T) {
 				return respRecorder
 			},
 			setupDB: func() *gorm.DB {
-				return fixtures.NewFixture(t, &fixtures.UserCommonTestDB{})
+				return fixtures.NewFixture(t, &fixtures.BookmarkCommonTestDB{})
 			},
 
 			expectedStatusCode:   http.StatusNotFound,
@@ -133,7 +133,7 @@ func TestRedirectEndpoint(t *testing.T) {
 				return respRecorder
 			},
 			setupDB: func() *gorm.DB {
-				return fixtures.NewFixture(t, &fixtures.UserCommonTestDB{})
+				return fixtures.NewFixture(t, &fixtures.BookmarkCommonTestDB{})
 			},
 
 			expectedStatusCode: http.StatusFound,
@@ -154,7 +154,7 @@ func TestRedirectEndpoint(t *testing.T) {
 				return respRecorder
 			},
 			setupDB: func() *gorm.DB {
-				return fixtures.NewFixture(t, &fixtures.UserCommonTestDB{})
+				return fixtures.NewFixture(t, &fixtures.BookmarkCommonTestDB{})
 			},
 
 			expectedStatusCode: http.StatusNotFound,
@@ -175,7 +175,7 @@ func TestRedirectEndpoint(t *testing.T) {
 				return respRecorder
 			},
 			setupDB: func() *gorm.DB {
-				return fixtures.NewFixture(t, &fixtures.UserCommonTestDB{})
+				return fixtures.NewFixture(t, &fixtures.BookmarkCommonTestDB{})
 			},
 
 			expectedStatusCode: http.StatusNotFound,

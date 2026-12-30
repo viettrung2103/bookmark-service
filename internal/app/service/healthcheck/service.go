@@ -3,7 +3,7 @@ package healthcheck
 import (
 	"context"
 
-	"github.com/viettrung2103/bookmark-management/internal/app/repository/healthcheck"
+	"github.com/viettrung2103/bookmark-service/internal/app/repository/healthcheck"
 )
 
 // HealthCheck represents the health check service

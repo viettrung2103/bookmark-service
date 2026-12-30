@@ -10,5 +10,4 @@ CREATE TABLE IF NOT EXISTS bookmarks
     deleted_at TIMESTAMP WITH TIME ZONE,
     CONSTRAINT pkey_bookmarks PRIMARY KEY (id),
     CONSTRAINT unique_code UNIQUE (code),
-    CONSTRAINT fk_users_bookmarks FOREIGN KEY (user_id) REFERENCES users(id)
 );

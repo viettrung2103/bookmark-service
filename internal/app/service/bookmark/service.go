@@ -4,8 +4,8 @@ import (
 	"context"
 
 	"github.com/viettrung2103/bookmark-lib/pkg/stringutils"
-	"github.com/viettrung2103/bookmark-management/internal/app/model"
-	"github.com/viettrung2103/bookmark-management/internal/app/repository/bookmark"
+	"github.com/viettrung2103/bookmark-service/internal/app/model"
+	"github.com/viettrung2103/bookmark-service/internal/app/repository/bookmark"
 )
 
 // BookmarkService interface for bookmark

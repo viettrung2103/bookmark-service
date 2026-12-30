@@ -7,9 +7,10 @@ import (
 
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/assert"
-	bookmarkMockRepo "github.com/viettrung2103/bookmark-management/internal/app/repository/bookmark/mocks"
-	urlMockRepo "github.com/viettrung2103/bookmark-management/internal/app/repository/url/mocks"
-	//keygenMock"github.com/viettrung2103/bookmark-management/internal/app/service/bookmark/mocks"
+	bookmarkMockRepo "github.com/viettrung2103/bookmark-service/internal/app/repository/bookmark/mocks"
+	urlMockRepo "github.com/viettrung2103/bookmark-service/internal/app/repository/url/mocks"
+
+	//keygenMock"github.com/viettrung2103/bookmark-service/internal/app/service/bookmark/mocks"
 
 	keygenMock "github.com/viettrung2103/bookmark-lib/pkg/stringutils/mocks"
 )

@@ -10,10 +10,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
-	urlMock "github.com/viettrung2103/bookmark-management/internal/app/service/url/mocks"
+	urlMock "github.com/viettrung2103/bookmark-service/internal/app/service/url/mocks"
 
-	//urlMock"github.com/viettrung2103/bookmark-management/internal/app/service/url/mocks"
-	"github.com/viettrung2103/bookmark-management/internal/config"
+	//urlMock"github.com/viettrung2103/bookmark-service/internal/app/service/url/mocks"
+	"github.com/viettrung2103/bookmark-service/internal/config"
 )
 
 var testCode = "abc1235"
