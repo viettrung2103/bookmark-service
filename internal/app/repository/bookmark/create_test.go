@@ -6,8 +6,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/viettrung2103/bookmark-lib/pkg/dbutils"
 	"github.com/viettrung2103/bookmark-lib/pkg/stringutils/mocks"
-	"github.com/viettrung2103/bookmark-management/internal/app/model"
-	"github.com/viettrung2103/bookmark-management/internal/test/data/fixtures"
+	"github.com/viettrung2103/bookmark-service/internal/app/model"
+	"github.com/viettrung2103/bookmark-service/internal/test/data/fixtures"
 	"gorm.io/gorm"
 )
 

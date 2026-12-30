@@ -4,8 +4,8 @@ import (
 	"context"
 
 	"github.com/rs/zerolog/log"
-	"github.com/viettrung2103/bookmark-management/internal/app/model"
-	"github.com/viettrung2103/bookmark-management/internal/test/data/fixtures"
+	"github.com/viettrung2103/bookmark-service/internal/app/model"
+	"github.com/viettrung2103/bookmark-service/internal/test/data/fixtures"
 )
 
 const shortenUrlKeyLength = 8

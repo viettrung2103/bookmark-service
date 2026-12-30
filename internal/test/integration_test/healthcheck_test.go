@@ -8,9 +8,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
 	pkgRedis "github.com/viettrung2103/bookmark-lib/pkg/redis"
-	"github.com/viettrung2103/bookmark-management/internal/api"
-	"github.com/viettrung2103/bookmark-management/internal/config"
-	"github.com/viettrung2103/bookmark-management/internal/test/data/fixtures"
+	"github.com/viettrung2103/bookmark-service/internal/api"
+	"github.com/viettrung2103/bookmark-service/internal/config"
+	"github.com/viettrung2103/bookmark-service/internal/test/data/fixtures"
 	"gorm.io/gorm"
 )
 
@@ -36,7 +36,7 @@ func TestHealthCheckEndpoint(t *testing.T) {
 				return respRecorder
 			},
 			setupDB: func() *gorm.DB {
-				return fixtures.NewFixture(t, &fixtures.UserCommonTestDB{})
+				return fixtures.NewFixture(t, &fixtures.BookmarkCommonTestDB{})
 			},
 
 			expectedStatusCode:   http.StatusOK,
@@ -51,7 +51,7 @@ func TestHealthCheckEndpoint(t *testing.T) {
 				return respRecorder
 			},
 			setupDB: func() *gorm.DB {
-				return fixtures.NewFixture(t, &fixtures.UserCommonTestDB{})
+				return fixtures.NewFixture(t, &fixtures.BookmarkCommonTestDB{})
 			},
 
 			expectedStatusCode:   http.StatusNotFound,

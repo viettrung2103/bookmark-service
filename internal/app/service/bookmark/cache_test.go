@@ -7,11 +7,11 @@ import (
 
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/assert"
-	"github.com/viettrung2103/bookmark-management/internal/app/model"
-	mock_cache "github.com/viettrung2103/bookmark-management/internal/app/repository/cache/mocks"
-	"github.com/viettrung2103/bookmark-management/internal/app/service/bookmark"
-	"github.com/viettrung2103/bookmark-management/internal/app/service/bookmark/mocks"
-	"github.com/viettrung2103/bookmark-management/internal/test/data/fixtures"
+	"github.com/viettrung2103/bookmark-service/internal/app/model"
+	mock_cache "github.com/viettrung2103/bookmark-service/internal/app/repository/cache/mocks"
+	"github.com/viettrung2103/bookmark-service/internal/app/service/bookmark"
+	"github.com/viettrung2103/bookmark-service/internal/app/service/bookmark/mocks"
+	"github.com/viettrung2103/bookmark-service/internal/test/data/fixtures"
 )
 
 const (

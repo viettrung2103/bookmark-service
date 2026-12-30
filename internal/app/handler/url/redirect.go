@@ -6,7 +6,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/rs/zerolog/log"
-	"github.com/viettrung2103/bookmark-management/internal/app/service/url"
+	"github.com/viettrung2103/bookmark-service/internal/app/service/url"
 )
 
 // Redirect Forward the request to the original url

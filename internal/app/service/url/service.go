@@ -4,8 +4,8 @@ import (
 	"context"
 
 	"github.com/viettrung2103/bookmark-lib/pkg/stringutils"
-	bookmarkRepository "github.com/viettrung2103/bookmark-management/internal/app/repository/bookmark"
-	"github.com/viettrung2103/bookmark-management/internal/app/repository/url"
+	bookmarkRepository "github.com/viettrung2103/bookmark-service/internal/app/repository/bookmark"
+	"github.com/viettrung2103/bookmark-service/internal/app/repository/url"
 )
 
 // ShortenUrl represents the shorten url service

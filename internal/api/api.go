@@ -5,32 +5,34 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+		"github.com/redis/go-redis/v9"
+
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
+"github.com/viettrung2103/bookmark-lib/pkg/middleware"
+	"github.com/viettrung2103/bookmark-lib/pkg/ratelimit"
 	"github.com/viettrung2103/bookmark-management/docs"
-	"github.com/viettrung2103/bookmark-management/internal/api/middleware"
-	"github.com/viettrung2103/bookmark-management/internal/app/ratelimit"
-	"github.com/viettrung2103/bookmark-management/internal/app/repository/cache"
+	"github.com/viettrung2103/bookmark-service/internal/app/repository/cache"
 	bookmarkHandler "github.com/viettrung2103/bookmark-service/internal/app/handler/bookmark"
 	healthCheckHandler "github.com/viettrung2103/bookmark-service/internal/app/handler/healthcheck"
 	urlHandler "github.com/viettrung2103/bookmark-service/internal/app/handler/url"
-	userHandler "github.com/viettrung2103/bookmark-service/internal/app/handler/user"
+	// userHandler "github.com/viettrung2103/bookmark-service/internal/app/handler/user"
 
-	bookmarkRepository "github.com/viettrung2103/bookmark-management/internal/app/repository/bookmark"
-	healthCheckRepository "github.com/viettrung2103/bookmark-management/internal/app/repository/healthcheck"
-	urlRepository "github.com/viettrung2103/bookmark-management/internal/app/repository/url"
-	userRepository "github.com/viettrung2103/bookmark-management/internal/app/repository/user"
+	bookmarkRepository "github.com/viettrung2103/bookmark-service/internal/app/repository/bookmark"
+	healthCheckRepository "github.com/viettrung2103/bookmark-service/internal/app/repository/healthcheck"
+	urlRepository "github.com/viettrung2103/bookmark-service/internal/app/repository/url"
+	// userRepository "github.com/viettrung2103/bookmark-service/internal/app/repository/user"
 
-	bookmarkService "github.com/viettrung2103/bookmark-management/internal/app/service/bookmark"
-	healthCheckService "github.com/viettrung2103/bookmark-management/internal/app/service/healthcheck"
-	urlService "github.com/viettrung2103/bookmark-management/internal/app/service/url"
-	userService "github.com/viettrung2103/bookmark-management/internal/app/service/user"
+	bookmarkService "github.com/viettrung2103/bookmark-service/internal/app/service/bookmark"
+	healthCheckService "github.com/viettrung2103/bookmark-service/internal/app/service/healthcheck"
+	urlService "github.com/viettrung2103/bookmark-service/internal/app/service/url"
+	// userService "github.com/viettrung2103/bookmark-service/internal/app/service/user"
 
 	"github.com/viettrung2103/bookmark-lib/pkg/jwtutils"
 	"github.com/viettrung2103/bookmark-lib/pkg/stringutils"
 	"gorm.io/gorm"
 
-	"github.com/viettrung2103/bookmark-management/internal/config"
+	"github.com/viettrung2103/bookmark-service/internal/config"
 )
 
 const version = 1
@@ -90,7 +92,7 @@ func (e *engine) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 type handlers struct {
 	healthCheckHandler healthCheckHandler.Handler
 	linkHandler        urlHandler.Handler
-	userHandler        userHandler.Handler
+	// userHandler        userHandler.Handler
 	bookmarkHandler    bookmarkHandler.Handler
 }
 
@@ -104,20 +106,20 @@ func (e *engine) initHandlers() *handlers {
 
 	healthCheckHdlr := healthCheckHandler.NewHandler(healthCheckSvc)
 
-	passwordHashing := stringutils.NewPasswordHasher()
+	// passwordHashing := stringutils.NewPasswordHasher()
 
-	userRepo := userRepository.NewRepository(e.db)
+	// userRepo := userRepository.NewRepository(e.db)
 	//userSvc := userService.NewService(userRepo)
 	//userHdlr := userHandler.NewHandler(userSvc)
 
-	userSvcInput := &userService.UserServiceOpts{
-		UserRepo:        userRepo,
-		PasswordHashing: passwordHashing,
-		JwtGenerator:    e.jwtGen,
-	}
+	// userSvcInput := &userService.UserServiceOpts{
+	// 	UserRepo:        userRepo,
+	// 	PasswordHashing: passwordHashing,
+	// 	JwtGenerator:    e.jwtGen,
+	// }
 
-	userSvc := userService.NewService(userSvcInput)
-	userHdlr := userHandler.NewHandler(userSvc)
+	// userSvc := userService.NewService(userSvcInput)
+	// userHdlr := userHandler.NewHandler(userSvc)
 
 	cacheRepo := cache.NewRedisDB(e.redis)
 
@@ -138,7 +140,7 @@ func (e *engine) initHandlers() *handlers {
 	return &handlers{
 		healthCheckHandler: healthCheckHdlr,
 		linkHandler:        shortenUrlHdlr,
-		userHandler:        userHdlr,
+		// userHandler:        userHdlr,
 		bookmarkHandler:    bookmarkHdlr,
 	}
 
@@ -184,9 +186,9 @@ func (e *engine) InitRoutes() {
 		linkBase.GET("/redirect/:code", allHandlers.linkHandler.RedirectUrl)
 
 		//user route
-		userBase := publicV1Routes.Group("/users")
-		userBase.POST("/register", allHandlers.userHandler.Register)
-		userBase.POST("/login", allHandlers.userHandler.Login)
+		// userBase := publicV1Routes.Group("/users")
+		// userBase.POST("/register", allHandlers.userHandler.Register)
+		// userBase.POST("/login", allHandlers.userHandler.Login)
 
 	}
 
@@ -200,8 +202,8 @@ func (e *engine) InitRoutes() {
 		privateV1Routes := privateBase.Group(apiRoute)
 		{
 			// user-related
-			privateV1Routes.GET("/self/info", allHandlers.userHandler.SelfInfo)
-			privateV1Routes.PUT("/self/info", allHandlers.userHandler.EditSelfInfo)
+			// privateV1Routes.GET("/self/info", allHandlers.userHandler.SelfInfo)
+			// privateV1Routes.PUT("/self/info", allHandlers.userHandler.EditSelfInfo)
 
 			//bookmark
 			privateV1Routes.POST("/bookmarks", allHandlers.bookmarkHandler.AddBookmark)
@@ -223,5 +225,5 @@ func (e *engine) InitRoutes() {
 	}
 
 	//test
-	publicV1Routes.GET("/test/:id/blah/:uid", userHandler.Test)
+	// publicV1Routes.GET("/test/:id/blah/:uid", userHandler.Test)
 }

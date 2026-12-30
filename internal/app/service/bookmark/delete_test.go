@@ -7,7 +7,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/viettrung2103/bookmark-lib/pkg/dbutils"
-	RepoMocks "github.com/viettrung2103/bookmark-management/internal/app/repository/bookmark/mocks"
+	RepoMocks "github.com/viettrung2103/bookmark-service/internal/app/repository/bookmark/mocks"
 )
 
 const (

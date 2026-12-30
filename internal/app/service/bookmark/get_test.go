@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	"github.com/viettrung2103/bookmark-management/internal/app/model"
-	repoMocks "github.com/viettrung2103/bookmark-management/internal/app/repository/bookmark/mocks"
+	"github.com/viettrung2103/bookmark-service/internal/app/model"
+	repoMocks "github.com/viettrung2103/bookmark-service/internal/app/repository/bookmark/mocks"
 )
 
 const (

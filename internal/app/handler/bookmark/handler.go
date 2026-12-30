@@ -2,7 +2,7 @@ package bookmark
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/viettrung2103/bookmark-management/internal/app/service/bookmark"
+	"github.com/viettrung2103/bookmark-service/internal/app/service/bookmark"
 )
 
 // Handler interface for user handler
